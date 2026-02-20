@@ -1,0 +1,312 @@
+// ===== Variables =====
+$orange: #d87d4a;
+$black: #000;
+$bg: #f2f2f2;
+$card: #fff;
+$text: #101010;
+$muted: rgba(0, 0, 0, 0.5);
+$border: rgba(0, 0, 0, 0.12);
+$radius: 10px;
+$fontfamily: "Manrope";
+
+@mixin card {
+  background: $card;
+  border-radius: $radius;
+}
+
+@mixin label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: $fontfamily;
+}
+
+.checkout-page {
+  background: $bg;
+  padding: 48px 0;
+}
+
+.checkout {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+
+  @media (max-width: 980px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout__left {
+  @include card;
+  padding: 48px;
+
+  @media (max-width: 600px) {
+    padding: 24px;
+  }
+}
+
+.checkout__title {
+  margin: 0 0 32px;
+  font-size: 32px;
+  letter-spacing: 1.1px;
+  color: $text;
+}
+
+.form__section-title {
+  margin: 32px 0 16px;
+  color: $orange;
+  font-size: 13px;
+  letter-spacing: 0.9px;
+  font-weight: 700;
+}
+
+.form__grid {
+  display: grid;
+  gap: 16px;
+
+  &--2 {
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &--1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &--half {
+    max-width: 310px;
+
+    @media (max-width: 700px) {
+      max-width: none;
+    }
+  }
+}
+
+.field__label {
+  @include label;
+  color: $text;
+}
+
+.field__input {
+  width: 100%;
+  height: 56px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+
+  &::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+    font-weight: 700;
+  }
+
+  &:focus {
+    border-color: $orange;
+  }
+}
+
+// ===== Payment block =====
+.payment {
+  margin-top: 32px;
+}
+
+.payment__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.payment__label {
+  margin: 0;
+  @include label;
+  color: $text;
+}
+
+.payment__options {
+  display: grid;
+  gap: 16px;
+}
+
+.radio {
+  border: 1px solid $border;
+  border-radius: 8px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  cursor: pointer;
+
+  &:has(.radio__input:checked) {
+    border-color: $orange;
+  }
+}
+
+.radio__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio__box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid $border;
+  border-radius: 50%;
+  position: relative;
+
+  .radio:has(.radio__input:checked) &::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: $orange;
+  }
+}
+
+.radio__text {
+  font-weight: 700;
+  font-size: 14px;
+  color: $text;
+}
+
+.payment__fields {
+  margin-top: 16px;
+}
+
+// ===== Summary =====
+.summary {
+  @include card;
+  padding: 32px;
+  align-self: start;
+
+  @media (max-width: 980px) {
+    order: 2;
+  }
+
+  @media (max-width: 600px) {
+    padding: 24px;
+  }
+}
+
+.summary__title {
+  margin: 0 0 24px;
+  font-size: 18px;
+  letter-spacing: 1.3px;
+}
+
+.summary__items {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.summary-item__img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.summary-item__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.summary-item__price {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: $muted;
+}
+
+.summary-item__qty {
+  margin: 0;
+  font-weight: 700;
+  color: $muted;
+}
+
+.summary__totals {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &__label {
+    margin: 0;
+    color: $muted;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15px;
+    color: $text;
+  }
+
+  &--grand {
+    margin-top: 8px;
+
+    .summary-row__value {
+      color: $orange;
+    }
+  }
+}
+
+.btn {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  &--primary {
+    background: $orange;
+    color: #fff;
+
+    &:hover {
+      filter: brightness(1.07);
+    }
+  }
+}

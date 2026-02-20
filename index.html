@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section class="checkout-page">
+      <div class="checkout">
+        <!-- LEFT: Checkout form -->
+        <div class="checkout__left">
+          <h1 class="checkout__title">CHECKOUT</h1>
+
+          <form class="form">
+            <!-- BILLING DETAILS -->
+            <h2 class="form__section-title">BILLING DETAILS</h2>
+
+            <div class="form__grid form__grid--2">
+              <div class="field">
+                <label class="field__label" for="name">Name</label>
+                <input
+                  class="field__input"
+                  type="text"
+                  id="name"
+                  placeholder="Alexei Ward"
+                />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="email">Email Address</label>
+                <input
+                  class="field__input"
+                  type="email"
+                  id="email"
+                  placeholder="alexei@mail.com"
+                />
+              </div>
+            </div>
+
+            <div class="form__grid form__grid--1">
+              <div class="field field--half">
+                <label class="field__label" for="phone">Phone Number</label>
+                <input
+                  class="field__input"
+                  type="tel"
+                  id="phone"
+                  placeholder="+1 202-555-0136"
+                />
+              </div>
+            </div>
+
+            <!-- SHIPPING INFO -->
+            <h2 class="form__section-title">SHIPPING INFO</h2>
+
+            <div class="form__grid form__grid--1">
+              <div class="field">
+                <label class="field__label" for="address">Address</label>
+                <input
+                  class="field__input"
+                  type="text"
+                  id="address"
+                  placeholder="1137 Williams Avenue"
+                />
+              </div>
+            </div>
+
+            <div class="form__grid form__grid--2">
+              <div class="field">
+                <label class="field__label" for="zip">ZIP Code</label>
+                <input
+                  class="field__input"
+                  type="text"
+                  id="zip"
+                  placeholder="10001"
+                />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="city">City</label>
+                <input
+                  class="field__input"
+                  type="text"
+                  id="city"
+                  placeholder="New York"
+                />
+              </div>
+            </div>
+
+            <div class="form__grid form__grid--1">
+              <div class="field field--half">
+                <label class="field__label" for="country">Country</label>
+                <input
+                  class="field__input"
+                  type="text"
+                  id="country"
+                  placeholder="United States"
+                />
+              </div>
+            </div>
+
+            <!-- PAYMENT DETAILS -->
+            <div class="payment">
+              <h2 class="form__section-title">PAYMENT DETAILS</h2>
+
+              <div class="payment__head">
+                <p class="payment__label">Payment Method</p>
+
+                <div class="payment__options">
+                  <label class="radio">
+                    <input
+                      class="radio__input"
+                      type="radio"
+                      name="pay"
+                      checked
+                    />
+                    <span class="radio__box"></span>
+                    <span class="radio__text">e-Money</span>
+                  </label>
+
+                  <label class="radio">
+                    <input class="radio__input" type="radio" name="pay" />
+                    <span class="radio__box"></span>
+                    <span class="radio__text">Cash on Delivery</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form__grid form__grid--2 payment__fields">
+                <div class="field">
+                  <label class="field__label" for="emoneyNumber"
+                    >e-Money Number</label
+                  >
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="emoneyNumber"
+                    placeholder="238521993"
+                  />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="emoneyPin"
+                    >e-Money PIN</label
+                  >
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="emoneyPin"
+                    placeholder="6891"
+                  />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT: Summary -->
+        <aside class="summary">
+          <h2 class="summary__title">SUMMARY</h2>
+
+          <div class="summary__items">
+            <article class="summary-item">
+              <img
+                class="summary-item__img"
+                src="images/smallheadphonesblack.png"
+                alt="XX99 MK II"
+              />
+              <div class="summary-item__info">
+                <p class="summary-item__name">XX99 MK II</p>
+                <p class="summary-item__price">$ 2,999</p>
+              </div>
+              <p class="summary-item__qty">x1</p>
+            </article>
+
+            <article class="summary-item">
+              <img
+                class="summary-item__img"
+                src="images/smallheadphonesblack.png"
+                alt="XX59"
+              />
+              <div class="summary-item__info">
+                <p class="summary-item__name">XX59</p>
+                <p class="summary-item__price">$ 899</p>
+              </div>
+              <p class="summary-item__qty">x2</p>
+            </article>
+
+            <article class="summary-item">
+              <img
+                class="summary-item__img"
+                src="images/smallheadphonesblack.png"
+                alt="YX1"
+              />
+              <div class="summary-item__info">
+                <p class="summary-item__name">YX1</p>
+                <p class="summary-item__price">$ 599</p>
+              </div>
+              <p class="summary-item__qty">x1</p>
+            </article>
+          </div>
+
+          <div class="summary__totals">
+            <div class="summary-row">
+              <p class="summary-row__label">TOTAL</p>
+              <p class="summary-row__value">$ 5,396</p>
+            </div>
+
+            <div class="summary-row">
+              <p class="summary-row__label">SHIPPING</p>
+              <p class="summary-row__value">$ 50</p>
+            </div>
+
+            <div class="summary-row">
+              <p class="summary-row__label">VAT (INCLUDED)</p>
+              <p class="summary-row__value">$ 1,079</p>
+            </div>
+
+            <div class="summary-row summary-row--grand">
+              <p class="summary-row__label">GRAND TOTAL</p>
+              <p class="summary-row__value">$ 5,446</p>
+            </div>
+          </div>
+
+          <button class="btn btn--primary" type="button">
+            CONTINUE &amp; PAY
+          </button>
+        </aside>
+      </div>
+    </section>
+  </body>
+</html>
